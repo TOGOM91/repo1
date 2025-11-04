@@ -1,0 +1,29 @@
+name: Tests Multi-Systèmes
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-matrix:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      
+      - name: Afficher le système d'exploitation
+        run: |
+          echo "Exécution sur: ${{ matrix.os }}"
+          echo "Système: ${{ runner.os }}"
+      
+      - name: Afficher les informations système (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: uname -a
+      
+      - name: Afficher les informations système (Windows)
+        if: runner.os == 'Windows'
+        run: systeminfo | findstr /B /C:"OS Name" /C:"OS Version"

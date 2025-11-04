@@ -1,0 +1,17 @@
+{
+    "name": "github-actions-exercises",
+    "version": "1.0.0",
+    "description": "Exercices GitHub Actions",
+    "main": "index.js",
+    "scripts": {
+      "test": "jest",
+      "lint": "eslint ."
+    },
+    "keywords": ["github-actions", "ci-cd"],
+    "author": "Tom Farge",
+    "license": "MIT",
+    "devDependencies": {
+      "eslint": "^8.50.0",
+      "jest": "^29.7.0"
+    }
+  }

@@ -1,0 +1,17 @@
+name: Téléchargement d'Artéfacts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Créer un fichier rapport
+        run: echo "Rapport d'analyse" > report.txt
+      
+      - name: Télécharger l'artéfact
+        uses: actions/upload-artifact@v3
+        with:
+          name: rapport-analyse
+          path: report.txt

@@ -1,0 +1,16 @@
+name: Workflow Programmable
+
+on:
+  schedule:
+    # Exécution tous les jours à 8h00 UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Permet l'exécution manuelle pour tester
+
+jobs:
+  scheduled-task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Message quotidien
+        run: |
+          echo "Exécution quotidienne du workflow à $(date)"
+          echo "Tâche planifiée effectuée avec succès!"

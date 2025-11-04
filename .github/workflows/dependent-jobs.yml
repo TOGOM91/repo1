@@ -1,0 +1,38 @@
+name: Jobs Dépendants
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v3
+      
+      - name: Compilation du projet
+        run: |
+          echo "Compilation en cours..."
+          mkdir -p build
+          echo "Application compilée" > build/app.out
+      
+      - name: Sauvegarder l'artéfact de build
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-output
+          path: build/
+  
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Télécharger l'artéfact de build
+        uses: actions/download-artifact@v3
+        with:
+          name: build-output
+      
+      - name: Exécuter les tests
+        run: |
+          echo "Exécution des tests..."
+          cat app.out
+          echo "Tests réussis!"

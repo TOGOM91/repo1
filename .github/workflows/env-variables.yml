@@ -1,0 +1,14 @@
+name: Variables d'Environnement
+
+on:
+  workflow_dispatch:
+
+env:
+  MESSAGE: "Déploiement réussi"
+
+jobs:
+  display-env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher la variable d'environnement
+        run: echo "$MESSAGE"
